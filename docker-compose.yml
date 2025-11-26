@@ -1,0 +1,33 @@
+services:
+  api:
+    depends_on:
+      db:
+        condition: service_healthy
+    build: .
+    ports:
+      - "80:5000"
+    environment:
+      DATABASE_URI: mysql+pymysql://root:root@db:3306/db
+#    volumes:
+#      - ./:/todolist
+  db:
+    image: mysql:8.0.40-debian
+    ports:
+      - "3306:3306"
+    command: --init-file /docker-entrypoint-initdb.d/init.sql
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_USER: root
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-proot" ]
+      interval: 5s
+      retries: 5
+
+volumes:
+  mysql-data:

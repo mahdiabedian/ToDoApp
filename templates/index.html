@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت وظایف</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>لیست وظایف</h1>
+        <button id="add-task-btn" onclick="addTask()">اضافه کردن وظیفه</button>
+        <div id="task-list"></div>
+    </div>
+    <script src="{{ url_for('static',filename='script.js') }}"></script>
+</body>
+</html>

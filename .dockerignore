@@ -1,0 +1,4 @@
+.venv
+docker-compose.yml
+docker-compose_prod.yml
+Dockerfile
